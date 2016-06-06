@@ -1,3 +1,8 @@
+![](https://github.com/yyyar/gobetween/blob/master/logo.png?raw=true)
+
+##Discovery
+
+
 
 For now gobetween support six service  discovery types used for building backend server pool for all servers.
 simple backed node defined as:
@@ -91,4 +96,3 @@ sample of exec discovery:
               [servers.name.discovery]
               kind = "exec"
               exec_command = ["/path/to/script", "arg1", "arg2"] # (required) command to exec and variable-length arguments
-
