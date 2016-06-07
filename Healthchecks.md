@@ -36,3 +36,28 @@ sample of exec check:
            exec_expected_positive_output = "1"           # (required) expected output of command in case of success
            exec_expected_negative_output = "0"           # (required) expected output of command in case of failure
            exec_timeout_duration = "1s"                  # (required) max time for script to execute until mark as failed
+
+
+
+# Healthchecks examples
+
+>Please note that in all operating systems healthcheck response should not contain newline after output result.
+
+## Windows 
+
+Healthcheck.bat
+
+        @ECHO OFF
+        echo|set /p Dummy=1
+
+
+
+##Linux (Actually any Unix family)
+
+Healthcheck.sh
+
+
+        #!/usr/bin/env bash
+        echo -n 1 ;
+
+
