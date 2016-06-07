@@ -20,7 +20,7 @@ ping_timeout_duration = "500ms"
 ```
 
 ### exec
-This is a more complicated healthcheck type. During Gobetween development we made a decision provide users a flexible mechanism to create own healthchecks. No one except end user know how exactly check service status of nodes in discovery pools. There are uncountable quantity of usage cases and services. Anyone can create it`s own script and call it as healthcheck. Script execute by gobetween with arguments: `/path/to/script [ip] [port]` output of script to stdout should be `1` if check passed successfully and `0` if failed by default (may be overriden).  
+This is a more complicated healthcheck type. During Gobetween development we made a decision provide users a flexible mechanism to create own healthchecks. No one except end user know how exactly check service status of nodes in discovery pools. There are uncountable quantity of usage cases and services. Anyone can create it's own script and call it as healthcheck. Script execute by gobetween with arguments: `/path/to/script [ip] [port]` output of script to stdout should be `1` if check passed successfully and `0` if failed by default (may be overriden).  
 
 Example of exec healthcheck:
 ```toml
