@@ -12,7 +12,7 @@ Test tool : [WRK](https://github.com/wg/wrk)
 
 Test rperformed with command:
 
-    wrk -c10000 -d600 -t8 http:// :80/index.html
+    wrk -c10000 -d600 -t8 http://$IP:80/index.html
 
 
 As a backends we using 3 docker containers with Nginx with static page.
