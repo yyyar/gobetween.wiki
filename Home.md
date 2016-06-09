@@ -1,1 +1,3 @@
-Welcome to the gobetween wiki!
+Welcome to the gobetween wiki.
+
+Please browse documentation in the sidebar on the right!
