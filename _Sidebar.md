@@ -1,5 +1,13 @@
-one
-
-two
-
-tree
+- [[Introduction]]
+- [[Installation]]
+- Configuration
+    - [[Discovery]]
+    - [[Healthchecks]]
+    - [[Windows specific notes]]
+- Use Cases
+    - [[Simple load balancing|Static balancing]]
+    - [[SRV balancing]]
+    - [[Docker / Swarm balancing|Docker---Swarm-Balancing]]
+    - [[ElasticSearch cluster with Exec discovery|ElasticSearch-cluster-with-Exec-discovery]]
+    - [[Service balancing with Consul discovery and Docker Registrator|Service-balancing-with-Consul-discovery-and-Docker-Registrator]]
+- [[Performance tests]]
