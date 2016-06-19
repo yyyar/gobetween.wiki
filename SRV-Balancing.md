@@ -1,5 +1,3 @@
-## SRV DNS Discovery
-
 ![](http://i.piccy.info/i9/c1ab436d6c65f957c29ff26d3ca7cc17/1465913811/28400/1043487/srv.png)
 
 We have unlimited quantity of docker containers on unknown docker nodes quantity .
