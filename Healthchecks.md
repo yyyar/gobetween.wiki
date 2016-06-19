@@ -1,6 +1,3 @@
-
-![](https://github.com/yyyar/gobetween/blob/master/logo.png)
-
 ## Healthchecks
 
 Healthchecks фку used for determine service status of backend nodes pool.
