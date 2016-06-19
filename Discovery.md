@@ -1,6 +1,4 @@
-![](https://github.com/yyyar/gobetween/blob/master/logo.png?raw=true)
-
-##Discovery
+## Discovery
 
 Currently gobetween support six service  discovery types used for building backend server pool for all servers.
 Simple backed node defined as: ```host:port weight priority```. Weight and priority are not required fields with `1` as default value.
