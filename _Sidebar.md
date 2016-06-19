@@ -10,4 +10,5 @@
     - [[Docker / Swarm balancing|Docker---Swarm-Balancing]]
     - [[ElasticSearch cluster with Exec discovery|ElasticSearch-cluster-with-Exec-discovery]]
     - [[Service balancing with Consul discovery and Docker Registrator|Service-balancing-with-Consul-discovery-and-Docker-Registrator]]
+- [[REST API]]
 - [[Performance tests]]
