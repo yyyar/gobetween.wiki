@@ -1,5 +1,3 @@
-## Static list balancing 
-
 For example, we need to balance three nodes/backends. 
  
 ![](http://i.piccy.info/i9/4f0b4f9b1a5ba56b6a0559a17d611c5b/1465913152/19993/1043487/simple.png)
