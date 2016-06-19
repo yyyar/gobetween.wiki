@@ -1,6 +1,5 @@
-## Docker / Swarm Balancing
-
 Docker containers direct discovery is simple with gobetween . Simply run containers with selected label (you may separate containers with same internal port , but with different service type by different labels)
+
 ![](http://i.piccy.info/i9/7de5f9db763a40849bb885d34a4fdeaa/1465914526/71950/1043487/docker.png)
 
 In this article we will discover services and  balance docker containers directly with docker(or swarm) API.
