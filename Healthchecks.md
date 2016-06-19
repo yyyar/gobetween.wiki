@@ -1,5 +1,3 @@
-## Healthchecks
-
 Healthchecks фку used for determine service status of backend nodes pool.
 If discovery return only a nodes list and there are no healthchecks on discovery service side it needs to use
 mechanism to determine service real status (failed or ok ). In this case healthchecks can be used.
