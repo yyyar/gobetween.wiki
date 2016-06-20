@@ -1,6 +1,7 @@
 - [[Introduction]]
 - [[Installation]]
 - Configuration
+    - [[Balancing]]
     - [[Discovery]]
     - [[Healthchecks]]
     - [[Windows specific notes]]
