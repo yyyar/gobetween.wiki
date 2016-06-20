@@ -1,81 +1,147 @@
-Currently gobetween support six service  discovery types used for building backend server pool for all servers.
-Simple backed node defined as: ```host:port weight priority```. Weight and priority are not required fields with `1` as default value.
+Service discovery solves the problem of automatic determining locations of service instances. There are two major types of service discovery: client-side discovery and server-side discovery. _gobetween_ has build-in [server-side discovery](http://microservices.io/patterns/server-side-discovery.html) and acts as a router that can have static configuration, or query different kinds of "service registries", depending on how it's configured.
 
-Discovery type defined in `[servers.<name>.discovery]` section by `kind` property.
+Currently _gobetween_ support 6 service discovery types used for building backends pool for the server.
+Simple backed node defined as: ```host:port weight priority```. Weight and priority are not required fields with `1` as default value. Each server can have only one type of discovery.
+
+- [static](#static)
+- [srv](#src)
+- [docker](#docker)
+- [json](#json)
+- [plaintext](#plaintext)
+- [exec](#exec)
+
+Discovery is defined in `[servers.<name>.discovery]` section in `kind` property.
 
 ### static
-It's a simplest way to build load balancer backends it manually defined in `static_list` property. In this case actually no discovery is done and node list are static and managed only by health checks.
+It's a simplest way to build load balancer backends. In this case actually no discovery is happened and backends list are static and managed only by health checks. `static_list` can contain as many backends as needed.
 
-Example of static discovery:
 ```toml
-[servers.example.discovery]
-kind = "static"
-static_list = [
+[servers.example]
+
+# ...
+
+  [servers.example.discovery]
+  kind = "static"
+  static_list = [
     "localhost:8000 weight=5",
     "localhost:8001"
-]
+  ]
 ```
 
 ### srv
-In case of using this discovery type gobetween query DNS server defined in `srv_lookup_server` property. For proper functioning it needs to define service lookup pattern in `srv_lookup_pattern` property. If there are no health checks defined - node list refresh each period of defined in `srv_cache_ttl` property and stay static all time between refresh period.
+This discovery method uses DNS lookup to build backends list. gobetween will query DNS server defined in `srv_lookup_server` property and filter services using pattern defined in `srv_lookup_server`. You can use any custom DNS server or [Consul DNS](https://www.consul.io/docs/agent/dns.html).
 
-Example of srv discovery:
 ```toml
-[servers.example.discovery]
-kind = "srv"
-srv_lookup_server = "some.server:53"
-srv_lookup_pattern = "some.service."
+[servers.example]
+
+# ...
+
+  [servers.example.discovery]
+  kind = "srv"
+  srv_lookup_server = "some.server:53"
+  srv_lookup_pattern = "some.service."
 ```
 
 ### docker
-In case of using this discovery type gobetween will call Docker (or Docker Swarm) API to get node list tagged by defined in `docker_container_label` property label, and take container internal port defined in `docker_container_private_port` property. This call return node list with docker host ip and external port.
+Docker discovery can work both with stand-alone [Docker](http://docker.com) server or with [Docker Swarm](https://docs.docker.com/swarm/). _gobetween_ will call Docker / Swarm API endpoint defined in `docker_endpoint` to build backends list. It may be HTTP endpoint (like `http://0.0.0.0:2375`) or Unix socket (`unix:///var/run/docker.sock`). To select only needed containers you can set `docker_container_label` property and containers will be filtered based on provided [container label](https://docs.docker.com/engine/userguide/labels-custom-metadata/#container-labels) and label value. You should also set `docker_container_private_port` so gobetween will use corresponding container public port while adding it to backends list.
 
 Example of Docker discovery:
 ```toml
-[servers.name.discovery]
-kind = "docker"
-docker_endpoint = "http://localhost:2375" # (required) Endpoint to docker API
-docker_container_label = "proxied=true"   # (optional) Label to filter containers
-docker_container_private_port = 80        # (required) Private port of container to use
+[servers.example]
+
+# ...
+
+  [servers.name.discovery]
+  kind = "docker"
+  docker_endpoint = "http://localhost:2375" # (required) Endpoint to docker API
+  docker_container_label = "proxied=true"   # (optional) Label to filter containers
+  docker_container_private_port = 80        # (required) Private port of container to use
 ```
      
 ### json         
-In case of using this discovery type Gobetween get json from selected http/https url and parse it. Ths mechanism suitable for seamless integration with existent internal service discovery mechanisms, or integration in existent APIs. JSON discovery will be in format [{...}, ...] and path to host, port and other options you can describe in keys like `json_port_pattern`. By default this options set on first level of object, so you can discover from json like this `[{"host": "0.0.0.0", "port": "1231", "weight": 1, "priority": 1},... ]` without any additional settings.
+JSON discovery is useful for custom setups when you have your own service registry implementation that can provide backends list in JSON format. _gobetween_ will make HTTP query to `json_endpoint`, expecting valid JSON in response, parse it and build backends list. By defaults JSON should have the following format:
 
-Example of json discovery:
-```toml
-[servers.name.discovery]
-kind = "json"
-json_endpoint = "http://localhost:8080"     # (required) JSON discovery Url
-json_host_pattern = "some.level.host"       # (optional) path to host value in JSON object, by default "host"
-json_port_pattern = "some.level.port"       # (optional) path to port value in JSON object, by default "port"
-json_weight_pattern = "some.level.weight"   # (optional) path to weight value in JSON object, by default "weight"
-json_priority_pattern = "some.level.priority"  # (optional) path to priority value in JSON object, by default "priority"
+```js
+[ 
+  {"host": "0.0.0.0", "port": "1231", "weight": 1, "priority": 1},
+  {"host": "1.1.1.1", "port": "1232", "weight": 2, "priority": 1},
+  ...
+]
 ```
 
-### plain
-Is a text parse discovery method. In case of using this discovery type gobetween get plaintext from selected http/https url and parse it. Plain text discovery works on regexp. It parsing strings separated by `\n` (new line symbol). All necessary values like host, port etc will get from named captured groups. There are next captured groups must be used in regexp:
+But it may be overridden to fit your custom JSON structure.
+
+```toml
+[servers.example]
+
+# ...
+
+  [servers.name.discovery]
+  kind = "json"
+  json_endpoint = "http://localhost:8080"  # (required) JSON discovery Url
+  json_host_pattern = "some.level.host"    # (optional) path to host value in JSON object, by default "host"
+  json_port_pattern = "some.level.port"    # (optional) path to port value in JSON object, by default "port"
+  json_weight_pattern = "some.level.weight" # (optional) path to weight in JSON object, by default "weight"
+  json_priority_pattern = "some.level.priority" # (optional) path to priority in JSON object, by default "priority"
+```
+
+### plaintext
+This is even simpler way to integrate custom discovery registries. Line in json discovery, _gobetween_ will query `plaintext_endpoint` to get newline separated list of nodes in plain text format. Then it will be parsed using regexps line-by-line (one backend in line).A ll necessary values like host, port, etc will captured from named regexp groups. By default regexp plain discovery use 
+
+```regex
+(?P<host>\S+):(?P<port>\d+)(\sweight=(?P<weight>\d+))?(\spriority=(?P<priority>\d+))
+```
+
+So you can use parse the following responses by default: 
+
+```
+0.0.0.0:1234 weight=0, priority=1
+0.0.0.0:4321 weight=1 priority=0
+```
+
+You can override regexp used to capture values using `plaintext_regex_pattern` property, keeping in mind groups names:
 * `(?P<host>...)`
 * `(?P<port>...)`
 * `(?P<weight>...)`
 * `(?P<priority>...)`
 
-All another captured groups will be ignored. By default regexp plain discovery use ```(?P<host>\S+):(?P<port>\d+)(\sweight=(?P<weight>\d+))?(\spriority=(?P<priority>\d+))```, so you can use respnse like ```0.0.0.0:1234, weight=0, priority=1
-0.0.0.0:4321 weight=1 priority=0```
+All another captured groups will be ignored. 
 
-Example of plain discovery:
 ```toml
-[servers.name.discovery]
-kind = "plain"
-plaintext_endpoint = "http://some.url.com"   # (required) Url to plain text discovery
-plaintext_regex_pattern = ""                 # (optional) Regex with named capturing groups
+[servers.example]
+
+# ...
+
+  [servers.name.discovery]
+  kind = "plaintext"
+  plaintext_endpoint = "http://some.url.com"   # (required) Url to plain text discovery
+  plaintext_regex_pattern = ""                 # (optional) Regex with named capturing groups
 ```
 
-### exec
-In case of using this discovery method backend nodes will be obtained from external script output. Exec commant can contain unlimited arguments. Script will be executed every `exec_cache_ttl` interval, reading it's stdout and parsing it. Expected stdout output of the script (\n is needed after each line) is ```host1:port1 weight=N```, weight is optional.
 
-Example of exec discovery:
+### exec
+This is most powerful discovery method. In this case backends list will be parser from the stdout of arbitrary script / program. _gobetween_ will execute `exec_command` (first element is full path to the program, all others are optional arguments. Expected output of the script should be in the following format:
+```
+host1:port1 weight=N
+host2:port2 weight=M
+```
+Weight is optional. Lines should be separated by newline (\n). 
+
+Here is an example of script `/path/to/script.sh`:
+```bash
+#!/usr/bin/env bash
+
+echo localhost:8000 weight=1
+echo localhost:8001 weight=2
+```
+
+_gobetween_ process should have execute permission to the script.
+
 ```toml
-[servers.name.discovery]
-kind = "exec"
-exec_command = ["/path/to/script", "arg1", "arg2"] # (required) command to exec and variable-length arguments
+[servers.example]
+
+# ...
+
+  [servers.name.discovery]
+  kind = "exec"
+  exec_command = ["/path/to/script.sh", "arg1", "arg2"] # (required) command to exec and variable-length arguments
