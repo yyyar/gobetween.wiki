@@ -22,6 +22,8 @@ timeout = "5s"          # (optional) max time to wait for discover until falling
 ### static
 It's a simplest way to build load balancer backends. In this case actually no discovery is happened and backends list are static and managed only by health checks. `static_list` can contain as many backends as needed.
 
+![](http://i.piccy.info/i9/4f0b4f9b1a5ba56b6a0559a17d611c5b/1465913152/19993/1043487/simple.png)
+
 ```toml
 [servers.example]
 
@@ -38,6 +40,8 @@ It's a simplest way to build load balancer backends. In this case actually no di
 ### srv
 This discovery method uses DNS lookup to build backends list. gobetween will query DNS server defined in `srv_lookup_server` property and filter services using pattern defined in `srv_lookup_server`. You can use any custom DNS server or [Consul DNS](https://www.consul.io/docs/agent/dns.html).
 
+![](http://i.piccy.info/i9/c1ab436d6c65f957c29ff26d3ca7cc17/1465913811/28400/1043487/srv.png)
+
 ```toml
 [servers.example]
 
@@ -52,13 +56,14 @@ This discovery method uses DNS lookup to build backends list. gobetween will que
 ### docker
 Docker discovery can work both with stand-alone [Docker](http://docker.com) server or with [Docker Swarm](https://docs.docker.com/swarm/). _gobetween_ will call Docker / Swarm API endpoint defined in `docker_endpoint` to build backends list. It may be HTTP endpoint (like `http://0.0.0.0:2375`) or Unix socket (`unix:///var/run/docker.sock`). To select only needed containers you can set `docker_container_label` property and containers will be filtered based on provided [container label](https://docs.docker.com/engine/userguide/labels-custom-metadata/#container-labels) and label value. You should also set `docker_container_private_port` so gobetween will use corresponding container public port while adding it to backends list.
 
-Example of Docker discovery:
+![](http://i.piccy.info/i9/7de5f9db763a40849bb885d34a4fdeaa/1465914526/71950/1043487/docker.png)
+
 ```toml
 [servers.example]
 
 # ...
 
-  [servers.name.discovery]
+  [servers.example.discovery]
   kind = "docker"
   docker_endpoint = "http://localhost:2375" # (required) Endpoint to docker API
   docker_container_label = "proxied=true"   # (optional) Label to filter containers
@@ -83,7 +88,7 @@ But it may be overridden to fit your custom JSON structure.
 
 # ...
 
-  [servers.name.discovery]
+  [servers.example.discovery]
   kind = "json"
   json_endpoint = "http://localhost:8080"  # (required) JSON discovery Url
   json_host_pattern = "some.level.host"    # (optional) path to host value in JSON object, by default "host"
@@ -119,7 +124,7 @@ All another captured groups will be ignored.
 
 # ...
 
-  [servers.name.discovery]
+  [servers.example.discovery]
   kind = "plaintext"
   plaintext_endpoint = "http://some.url.com"   # (required) Url to plain text discovery
   plaintext_regex_pattern = ""                 # (optional) Regex with named capturing groups
@@ -149,6 +154,6 @@ _gobetween_ process should have execute permission to the script.
 
 # ...
 
-  [servers.name.discovery]
+  [servers.example.discovery]
   kind = "exec"
   exec_command = ["/path/to/script.sh", "arg1", "arg2"] # (required) command to exec and variable-length arguments
