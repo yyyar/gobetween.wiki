@@ -1,7 +1,6 @@
 Service discovery solves the problem of automatic determining locations of service instances. There are two major types of service discovery: client-side discovery and server-side discovery. _gobetween_ has build-in [server-side discovery](http://microservices.io/patterns/server-side-discovery.html) and acts as a router that can have static configuration, or query different kinds of "service registries", depending on how it's configured.
 
 Currently _gobetween_ support 6 service discovery types used for building backends pool for the server.
-Simple backed node defined as: ```host:port weight priority```. Weight and priority are not required fields with `1` as default value. Each server can have only one type of discovery.
 
 - [static](#static)
 - [srv](#src)
@@ -11,6 +10,14 @@ Simple backed node defined as: ```host:port weight priority```. Weight and prior
 - [exec](#exec)
 
 Discovery is defined in `[servers.<name>.discovery]` section in `kind` property.
+
+There are some common properties for each discovery type (expect static):
+```toml
+kind = "<kind>"         # (required)
+failpolicy = "keeplast" # (optional) "keeplast" | "setempty" - what to do with backends if discovery fails
+interval = "0s"         # (required) backends cache invalidation interval; 0 means never.
+timeout = "5s"          # (optional) max time to wait for discover until falling to failpolicy
+```
 
 ### static
 It's a simplest way to build load balancer backends. In this case actually no discovery is happened and backends list are static and managed only by health checks. `static_list` can contain as many backends as needed.
@@ -23,8 +30,8 @@ It's a simplest way to build load balancer backends. In this case actually no di
   [servers.example.discovery]
   kind = "static"
   static_list = [
-    "localhost:8000 weight=5",
-    "localhost:8001"
+    "localhost:8000 weight=5",  # "host:port weight=N priority=M", weight and priority are optional
+    "localhost:8001"            # and = 1 by default
   ]
 ```
 
