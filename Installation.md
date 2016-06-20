@@ -1,5 +1,3 @@
-# Installation
-
 - [Linux Binary](#linux-binary)
 - [Linux From Sources](#linux-from-sources)
 - [Docker](#docker)
