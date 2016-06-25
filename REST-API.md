@@ -38,6 +38,12 @@ Returns system information about gobetween process.
 }
 ```
 
+#### `GET /dump` - Dump Current Config in TOML Format
+##### Response
+```
+ # TOML formatted text of current config 
+```
+
 
 ### Servers
 
