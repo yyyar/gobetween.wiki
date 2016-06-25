@@ -6,7 +6,7 @@ Our goal - keep things  simple! So let`s do Elasticsearch input data and request
 
 In this article we will use Elasticsearch [CAT node API](https://www.elastic.co/guide/en/elasticsearch/reference/current/cat-nodes.html) it is a part of powerfull [CAT](https://www.elastic.co/guide/en/elasticsearch/reference/current/cat.html)  api that is a header search mechanisms over Elasticsearch engine. We will use our lovely  gobetween to balance traffic between [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) (data) nodes  in Elasticsearch cluster for inserting/selecting  big amount of data and holding big request quantity especially in case of using autoscaling.
 
-![](http://i.piccy.info/i9/2e6d26e44c49edf7632222f6362f688c/1465326315/37533/1006107/ELK_GBTW.png)  
+![](http://i.piccy.info/i9/22161abca6d14ba661194819805db8eb/1466846714/32781/1006107/elastic_gobetween.png)  
 
 We need:
 1) Client node  especially for  Gobetween . This node will be our request router for our data node discovery service. 
