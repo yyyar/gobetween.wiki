@@ -1,6 +1,6 @@
 - [[Introduction]]
 - [[Installation]]
-- Configuration
+- [[Configuration]]
     - [[Balancing]]
     - [[Discovery]]
     - [[Healthchecks]]
