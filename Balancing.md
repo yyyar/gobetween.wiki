@@ -1,4 +1,4 @@
-Balancing strategy is defined in `balance` property within `[servers.<name>]`, and is `weight` by default.
+Balancing strategy is a way _gobetween_ select backends (from discovery backends pool)  for new client connection. It's defined in `balance` property within `[servers.<name>]`, and is `weight` by default.
 
 ##### `weight`
 Select backend from discovery pool with probability based on backends weights.
