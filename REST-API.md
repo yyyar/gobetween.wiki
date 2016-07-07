@@ -84,4 +84,31 @@ Returns system information about gobetween process.
 
 #### `DELETE /servers/<name>` - Delete Server
 
+#### `GET /servers/<name>/stats` - Get Server Statistics
+##### Body
+```js
+{
+    "active_connections": Integer,
+    "rx_total": Integer,  // bytes
+    "tx_total": Integer,  // bytes
+    "rx_second": Integer, // bytes/second
+    "tx_second": Integer, // bytes/second
+    "backends": [
+        {
+            "host": String,
+            "port": String,
+            "priority": Integer,
+            "weight": Integer,
+            "stats": {
+                "live": Boolean,
+                "active_connections": Integer,
+                "rx": Integer,  // bytes
+                "tx": Integer   // bytes
+            }
+        },
+
+        // ... other backends ... 
+    ]
+}
+```
 
