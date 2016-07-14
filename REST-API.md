@@ -8,9 +8,13 @@
 You can enable/disable and configure REST API port in gobetween config file in `[api]` section:
 ```toml
 [api]
-
 enabled = true  # true | false
 bind = ":8888"  # bind host:port
+
+  # uncomment to enable 
+  #[api.basic_auth]   # (optional) Enable HTTP Basic Auth
+  #login = "admin"    # HTTP Auth Login
+  #password = "1111"  # HTTP Auth Password
 ```
 
 ### Errors
