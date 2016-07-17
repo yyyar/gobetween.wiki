@@ -15,6 +15,11 @@ bind = ":8888"  # bind host:port
   #[api.basic_auth]   # (optional) Enable HTTP Basic Auth
   #login = "admin"    # HTTP Auth Login
   #password = "1111"  # HTTP Auth Password
+
+  # uncomment to enable
+  #[api.tls]                        # (optional) Enable HTTPS
+  #cert_path = "/path/to/cert.pem"  # Path to certificate
+  #key_path = "/path/to/key.pem"    # Path to key
 ```
 
 ### Errors
