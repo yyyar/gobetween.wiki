@@ -3,6 +3,10 @@ If discovery return only a nodes list and there are no healthchecks on discovery
 mechanism to determine service real status (failed or ok ). In this case healthchecks can be used.
 There are two different type of healthchecks in gobetween.
 
+**Healthchecks are optional since 0.2 release.** 
+
+If there are no healthcheck server section defined - backend nodes marked as "ok" and can be deleted from backend according to discovery rules  and intervals
+
 ### ping
 This is a simple healthcheck. It is simple sheck connection to backend nodes by initiate new connection from gobetween side to each backend node from discovery list. In case of  connection created successfully - check passed. This is a simple mechanism. Checks success are  only  mean that connection created . No data verification made during this checks.
 
