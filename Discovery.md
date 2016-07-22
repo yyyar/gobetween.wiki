@@ -69,6 +69,7 @@ Docker discovery can work both with stand-alone [Docker](http://docker.com) serv
   docker_endpoint = "http://localhost:2375" # (required) Endpoint to docker API
   docker_container_label = "proxied=true"   # (optional) Label to filter containers
   docker_container_private_port = 80        # (required) Private port of container to use
+  docker_container_host_env_var = ""        # (optional) (since v0.2.0) Take container host from container env variable
 ```
      
 ### json         
