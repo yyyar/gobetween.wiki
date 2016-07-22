@@ -51,6 +51,7 @@ This discovery method uses DNS lookup to build backends list. gobetween will que
   kind = "srv"
   srv_lookup_server = "some.server:53"
   srv_lookup_pattern = "some.service."
+  srv_dns_protocol = "udp"  # (since v0.2.0) - protocol to use for dns lookup: udp | tcp
 ```
 
 ### docker
