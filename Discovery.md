@@ -8,6 +8,7 @@ Currently _gobetween_ support 6 service discovery types used for building backen
 - [json](#json)
 - [plaintext](#plaintext)
 - [exec](#exec)
+- [consul](#consul)
 
 Discovery is defined in `[servers.<name>.discovery]` section in `kind` property.
 
@@ -159,3 +160,24 @@ _gobetween_ process should have execute permission to the script.
   [servers.example.discovery]
   kind = "exec"
   exec_command = ["/path/to/script.sh", "arg1", "arg2"] # (required) command to exec and variable-length arguments
+```
+
+### consul _(since v0.3.0)_
+Consul discovery uses Consul API to retrieve list of backends. If you're relying on Consul healthchecks and using `consul_service_passing_only = true` if makes sense to turn off gobetween healthchecks.
+
+```toml
+[servers.example]
+
+# ...
+
+  [servers.example.discovery]
+  consul_host = "localhost:8500"       # (required) Consul host:port
+  consul_service_name = "myservice"    # (required) Service name
+  consul_service_tag = ""              # (optional) Service tag
+  consul_service_passing_only = true   # (optional) Get only services with passing healthchecks
+
+  consul_tls_enabled = false                    # (optional) enable client tls auth
+  consul_tls_cert_path = "/path/to/cert.pem"
+  consul_tls_key_path = "/path/to/key.pem"
+  consul_tls_cacert_path = "/path/to/cacert.pem"
+```
