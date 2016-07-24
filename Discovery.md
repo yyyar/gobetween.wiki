@@ -162,7 +162,8 @@ _gobetween_ process should have execute permission to the script.
   exec_command = ["/path/to/script.sh", "arg1", "arg2"] # (required) command to exec and variable-length arguments
 ```
 
-### consul _(since v0.3.0)_
+### consul 
+_(since v0.3.0)_
 Consul discovery uses Consul API to retrieve list of backends. If you're relying on Consul healthchecks and using `consul_service_passing_only = true` if makes sense to turn off gobetween healthchecks.
 
 ```toml
