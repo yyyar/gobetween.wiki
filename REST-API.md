@@ -51,10 +51,14 @@ Returns system information about gobetween process.
 }
 ```
 
-#### `GET /dump` - Dump Current Config in TOML Format
+#### `GET /dump` - Dump Current Config to Response
+
+##### Query Params
+- format - "toml" (default) | "json"
+
 ##### Response
 ```
- # TOML formatted text of current config 
+ # TOML or JSON formatted current config 
 ```
 
 
