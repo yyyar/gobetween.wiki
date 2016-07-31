@@ -38,7 +38,11 @@ Returns system information about gobetween process.
 ##### Response
 ```js
 {
-    "configPath": String,
+    "configuration": {
+        "kind" : String
+        // ...
+        // kind-specific data
+    },
     "pid": Integer,
     "startTime": String,
     "time": String,
@@ -112,6 +116,7 @@ Returns system information about gobetween process.
                 "live": Boolean,
                 "total_connections": Integer,
                 "active_connections": Integer,
+                "refused_connections": Integer,
                 "rx": Integer,  // bytes
                 "tx": Integer   // bytes
                 "rx_second": Integer, // bytes/second
