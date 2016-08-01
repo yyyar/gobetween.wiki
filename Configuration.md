@@ -1,4 +1,4 @@
-**This article related to v0.3 and later**
+**Since v0.3**
 
 ## Configuration location
 There are several options where gobetween could pull it's configuration on startup.
