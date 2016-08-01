@@ -20,4 +20,17 @@ You can specify format with --format (-f) option, for exaple:
 
 `$ gobetween from-url http://some.url/gobetween.json -f json`
 
+## Passing arguments in ENV variable
+It's possible to pass command-line args via GOBETWEEN environment variable (containing json array of arguments) instead as typical args. It may be useful for containerization when you store application parameters in env and don't want to change command line.
+
+So instead
+ 
+`$ gobetween from-url http://some.url/gobetween.toml -f toml`
+
+You can use the following syntax:
+```
+$ GOBETWEEN='["from-url", "http://some.url/gobetween.toml", "-f", "toml"]'
+$ gobetween
+```
+
 
