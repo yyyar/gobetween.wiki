@@ -10,7 +10,7 @@ There are several options where gobetween could pull it's configuration on start
 `$ gobetween from-url http://some.url/gobetween.toml`
 
 ### consul kv
-`$ gobetween from-consul localhost:8500 --key=gobetween --scheme=http`
+`$ gobetween from-consul localhost:8500 --key=gobetween --scheme=http -f json`
 
 ## Configuration format
 gobetween could be configured with TOML or JSON (these formats map 1-to-1 to each other).
