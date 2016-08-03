@@ -1,6 +1,6 @@
 Service discovery solves the problem of automatic determining locations of service instances. There are two major types of service discovery: client-side discovery and server-side discovery. _gobetween_ has build-in [server-side discovery](http://microservices.io/patterns/server-side-discovery.html) and acts as a router that can have static configuration, or query different kinds of "service registries", depending on how it's configured.
 
-Currently _gobetween_ support 6 service discovery types used for building backends pool for the server.
+Currently _gobetween_ supports the following discovery types used for building backends pool for the server:
 
 - [static](#static)
 - [srv](#src)
