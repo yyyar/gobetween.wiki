@@ -6,7 +6,7 @@ To enable access control need to add  [servers.servername.access] section into c
 
 ###Policy
 
-Access control section can be define with or without default policy : 
+Access control section can be defined with or without default policy : 
 ```
 default = "deny" | "allow"
 ```
