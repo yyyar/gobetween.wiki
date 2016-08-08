@@ -4,7 +4,7 @@
     - [[Balancing]]
     - [[Discovery]]
     - [[Healthchecks]]
-    - [[Access-Control]]
+    - [[Access Control|Access-Control]]
     - [[Windows specific notes]]
 - Use Cases
     - [[Simple load balancing|Static balancing]]
