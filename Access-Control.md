@@ -2,7 +2,7 @@ _**(since 0.3.0)**_
 
 Access control support all subnets from IPv6 and IPv4 pool.
 
-To enable access control need to add [servers.servername.access]section into config file or add it via [REST API](https://github.com/yyyar/gobetween/wiki/REST-API)
+To enable access control need to add  [servers.servername.access] section into config file or add it via [REST API](https://github.com/yyyar/gobetween/wiki/REST-API)
 
 ###Policy
 
