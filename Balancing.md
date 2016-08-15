@@ -22,5 +22,6 @@ _gobetween_ will select backends with least connections to it.
 ##### `roundrobin`
 It's most simple balancing strategy, and each new connection will be proxies to next backend in the backends pool successively.
 
-##### `leastbandwidth` (since 0.3.0)
+##### `leastbandwidth` 
+_(since 0.3.0)_
 Backends with least sum of rx/tx per second traffic will be selected for next request. Note that rx/tx per second values are calculated with 2 seconds interval so changes in bandwidth won't be instantly applied.
