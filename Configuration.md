@@ -1,5 +1,6 @@
 ## Configuration location
-(**Since v0.3.0**)
+_(since v0.3.0)_
+
 There are several options where gobetween could pull it's configuration on startup.
 
 ### file
