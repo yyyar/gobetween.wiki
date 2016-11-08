@@ -5,6 +5,7 @@
     - [[Discovery]]
     - [[Healthchecks]]
     - [[Access Control|Access-Control]]
+    - [[TLS Termination|TLS-Termination]]
     - [[Windows specific notes]]
 - Use Cases
     - [[Simple load balancing|Static balancing]]
