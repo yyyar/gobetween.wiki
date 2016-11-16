@@ -1,17 +1,17 @@
 - [Introduction](Introduction)
-- [[Installation]]
-- [[Configuration]]
-    - [[Balancing]]
-    - [[Discovery]]
-    - [[Healthchecks]]
-    - [[Access Control|Access-Control]]
-    - [[TLS Termination|TLS-Termination]]
-    - [[Windows specific notes]]
+- [Installation](Installation)
+- [Configuration](Configuration)
+    - [Balancing](Balancing)
+    - [Discovery](Discovery)
+    - [Healthchecks](Healthchecks)
+    - [Access Control](Access-Control)
+    - [TLS Termination](TLS-Termination)
+    - [Windows specific notes](Windows specific notes)
 - Use Cases
-    - [[Simple load balancing|Static balancing]]
-    - [[SRV balancing]]
-    - [[Docker / Swarm balancing|Docker---Swarm-Balancing]]
-    - [[ElasticSearch cluster with Exec discovery|ElasticSearch-cluster-with-Exec-discovery]]
-    - [[Service balancing with Consul discovery and Docker Registrator|Service-balancing-with-Consul-discovery-and-Docker-Registrator]]
-- [[REST API]]
-- [[Performance tests]]
+    - [Simple load balancing](Static balancing)
+    - [SRV balancing](SRV balancing)
+    - [Docker / Swarm balancing](Docker---Swarm-Balancing)
+    - [ElasticSearch cluster with Exec discovery](ElasticSearch-cluster-with-Exec-discovery)
+    - [Service balancing with Consul discovery and Docker Registrator](Service-balancing-with-Consul-discovery-and-Docker-Registrator)
+- [REST API](REST API)
+- [Performance tests](Performance tests)
