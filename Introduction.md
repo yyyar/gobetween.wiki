@@ -1,6 +1,6 @@
 ![](https://github.com/yyyar/gobetween/blob/master/logo.png?raw=true)
 
-Long time all of us have been using "traditional" load balancers / proxies like [nginx](https://www.nginx.com/), [haproxy](http://www.haproxy.org/), and others.
+For a long time all of us have been using "traditional" load balancers / proxies like [nginx](https://www.nginx.com/), [haproxy](http://www.haproxy.org/), and others.
 
 But in modern world balancing become more and more flexible because of environment changes are made more often. Nodes behind load balancer are spawning and disappearing according to load and/or other requirements. Auto scaling and containerization became almost a "silver bullet" in modern IT infrastructure architectures.
 
