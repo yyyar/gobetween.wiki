@@ -1,4 +1,4 @@
-- [[Introduction]]
+- [Introduction](Introduction)
 - [[Installation]]
 - [[Configuration]]
     - [[Balancing]]
