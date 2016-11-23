@@ -6,6 +6,7 @@
     - [Healthchecks](Healthchecks)
     - [Access Control](Access-Control)
     - [TLS Termination](TLS-Termination)
+    - [UDP Balancing] (UDP-Balancing)
     - [Windows specific notes](Windows-specific-notes)
 - Use Cases
     - [Simple load balancing](Static-balancing)
