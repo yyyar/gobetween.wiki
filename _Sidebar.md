@@ -5,8 +5,11 @@
     - [Discovery](Discovery)
     - [Healthchecks](Healthchecks)
     - [Access Control](Access-Control)
-    - [TLS Termination](TLS-Termination)
-    - [UDP Balancing] (UDP-Balancing)
+    - Protocols
+      - [TCP] (TCP-Balancing)
+      - TLS
+        - [TLS Termination] (TLS-Termination)
+      - [UDP] (UDP-Balancing)
     - [Windows specific notes](Windows-specific-notes)
 - Use Cases
     - [Simple load balancing](Static-balancing)
