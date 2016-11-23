@@ -10,4 +10,4 @@ protocol = "udp"
   max_responses = 0     # (required) if > 0 accepts no more responses that max_responses from backend and closes session
 ```
 
-Note: UDP supports only `exec` healthcheck type.
+Note: UDP supports only `exec` healthcheck type. 
