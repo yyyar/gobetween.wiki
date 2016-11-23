@@ -1,11 +1,11 @@
 - [Introduction](Introduction)
 - [Installation](Installation)
 - [Configuration](Configuration)
+    - [Protocols](Protocols)
     - [Balancing](Balancing)
     - [Discovery](Discovery)
     - [Healthchecks](Healthchecks)
     - [Access Control](Access-Control)
-    - [Protocols](Protocols)
     - [Windows specific notes](Windows-specific-notes)
 - Use Cases
     - [Simple load balancing](Static-balancing)
