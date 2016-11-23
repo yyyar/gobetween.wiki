@@ -32,6 +32,8 @@ protocol = "tls"
 
 # UDP
 
+**_(since 0.4.0)_**
+
 You can configure gobetween to listen and balance UDP traffic.
 
 You just need to set you server protocol to udp and configure optional udp section:
