@@ -5,7 +5,7 @@
     - [Discovery](Discovery)
     - [Healthchecks](Healthchecks)
     - [Access Control](Access-Control)
-    - Protocols
+    - [Protocols](Protocols)
       - [TCP] (TCP-Balancing)
       - TLS
         - [TLS Termination] (TLS-Termination)
