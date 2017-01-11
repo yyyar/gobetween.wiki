@@ -26,10 +26,12 @@ Example of exec healthcheck:
 [servers.default.healthcheck] 
 kind = "exec"
 interval = "2s"  
+timeout = "1s"                  # (required) max time for script to execute until mark as failed 
+                                # this value should be less then interval
+
 exec_command = "/usr/share/exec_healthcheck.sh"  # (required) command to execute
 exec_expected_positive_output = "1"           # (required) expected output of command in case of success
 exec_expected_negative_output = "0"           # (required) expected output of command in case of failure
-exec_timeout_duration = "1s"                  # (required) max time for script to execute until mark as failed
 ```
 
 ### Examples
