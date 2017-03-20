@@ -6,6 +6,8 @@
     - [Discovery](Discovery)
     - [Healthchecks](Healthchecks)
     - [Access Control](Access-Control)
+    - [Tls Proxying](Tls-Proxying)
+    - [Sni](Sni)
     - [Windows specific notes](Windows-specific-notes)
 - Use Cases
     - [Simple load balancing](Static-balancing)
