@@ -33,7 +33,7 @@ It's a simplest way to build load balancer backends. In this case actually no di
   [servers.example.discovery]
   kind = "static"
   static_list = [
-    "localhost:8000 weight=5",  # "host:port weight=N priority=M", weight and priority are optional
+    "localhost:8000 weight=5 sni=example.com",  # "host:port weight=N priority=M", weight, priority and sni are optional
     "localhost:8001"            # and = 1 by default
   ]
 ```
@@ -55,8 +55,20 @@ This discovery method uses DNS lookup to build backends list. gobetween will que
   srv_dns_protocol = "udp"  # (since v0.2.0) - protocol to use for dns lookup: udp | tcp
 ```
 
+Gobetween uses SRV record target as SNI hostname, when configured. For example:
+
+```
+dig @192.168.0.5 foo.service.consul SRV
+
+;; ANSWER SECTION:
+foo.service.consul.	0 IN	SRV	1 1 8443 foo.com.
+foo.service.consul.	0 IN	SRV	1 1 8443 bar.com.
+foo.service.consul.	0 IN	SRV	1 1 8443 baz.com.
+```
+so that there will be 3 sni hostnames: foo.com, bar.com and baz.com
+
 ### docker
-Docker discovery can work both with stand-alone [Docker](http://docker.com) server or with [Docker Swarm](https://docs.docker.com/swarm/). _gobetween_ will call Docker / Swarm API endpoint defined in `docker_endpoint` to build backends list. It may be HTTP endpoint (like `http://0.0.0.0:2375`) or Unix socket (`unix:///var/run/docker.sock`). To select only needed containers you can set `docker_container_label` property and containers will be filtered based on provided [container label](https://docs.docker.com/engine/userguide/labels-custom-metadata/#container-labels) and label value. You should also set `docker_container_private_port` so gobetween will use corresponding container public port while adding it to backends list.
+Docker discovery can work both with stand-alone [Docker](http://docker.com) server or with [Docker Swarm](https://docs.docker.com/swarm/). _gobetween_ will call Docker / Swarm API endpoint defined in `docker_endpoint` to build backends list. It may be HTTP endpoint (like `http://0.0.0.0:2375`) or Unix socket (`unix:///var/run/docker.sock`). To select only needed containers you can set `docker_container_label` property and containers will be filtered based on provided [container label](https://docs.docker.com/engine/userguide/labels-custom-metadata/#container-labels) and label value. You should also set `docker_container_private_port` so gobetween will use corresponding container public port while adding it to backends list.Containers should have label `sni` with hostname as a value in order to use sni (if enabled)
 
 ![](http://i.piccy.info/i9/7de5f9db763a40849bb885d34a4fdeaa/1465914526/71950/1043487/docker.png)
 
@@ -78,7 +90,7 @@ JSON discovery is useful for custom setups when you have your own service regist
 
 ```js
 [ 
-  {"host": "0.0.0.0", "port": "1231", "weight": 1, "priority": 1},
+  {"host": "0.0.0.0", "port": "1231", "weight": 1, "priority": 1, "sni": "foo.com"},
   {"host": "1.1.1.1", "port": "1232", "weight": 2, "priority": 1},
   ...
 ]
@@ -98,20 +110,21 @@ But it may be overridden to fit your custom JSON structure.
   json_port_pattern = "some.level.port"    # (optional) path to port value in JSON object, by default "port"
   json_weight_pattern = "some.level.weight" # (optional) path to weight in JSON object, by default "weight"
   json_priority_pattern = "some.level.priority" # (optional) path to priority in JSON object, by default "priority"
+  json_sni_pattern = "some.levele.sni" # (optional) path to sni in JSON object, by default "sni"
 ```
 
 ### plaintext
 This is even simpler way to integrate custom discovery registries. Line in json discovery, _gobetween_ will query `plaintext_endpoint` to get newline separated list of nodes in plain text format. Then it will be parsed using regexps line-by-line (one backend in line).A ll necessary values like host, port, etc will captured from named regexp groups. By default regexp plain discovery use 
 
 ```regex
-(?P<host>\S+):(?P<port>\d+)(\sweight=(?P<weight>\d+))?(\spriority=(?P<priority>\d+))
+(?P<host>\S+):(?P<port>\d+)(\sweight=(?P<weight>\d+))?(\spriority=(?P<priority>\d+))?(\ssni=(?P<sni>[^\s]+))?
 ```
 
 So you can use parse the following responses by default: 
 
 ```
-0.0.0.0:1234 weight=0, priority=1
-0.0.0.0:4321 weight=1 priority=0
+0.0.0.0:1234 weight=0 priority=1 
+0.0.0.0:4321 weight=1 priority=0 sni=host.com
 ```
 
 You can override regexp used to capture values using `plaintext_regex_pattern` property, keeping in mind groups names:
@@ -119,6 +132,7 @@ You can override regexp used to capture values using `plaintext_regex_pattern` p
 * `(?P<port>...)`
 * `(?P<weight>...)`
 * `(?P<priority>...)`
+* `(?P<sni>...)`
 
 All another captured groups will be ignored. 
 
@@ -137,10 +151,10 @@ All another captured groups will be ignored.
 ### exec
 This is most powerful discovery method. In this case backends list will be parser from the stdout of arbitrary script / program. _gobetween_ will execute `exec_command` (first element is full path to the program, all others are optional arguments. Expected output of the script should be in the following format:
 ```
-host1:port1 weight=N
+host1:port1 weight=N priority=Q sni=host.com
 host2:port2 weight=M
 ```
-Weight is optional. Lines should be separated by newline (\n). 
+Weight, priority and sni are optional. Lines should be separated by newline (\n). 
 
 Here is an example of script `/path/to/script.sh`:
 ```bash
@@ -165,6 +179,8 @@ _gobetween_ process should have execute permission to the script.
 ### consul 
 _(since v0.3.0)_
 Consul discovery uses Consul API to retrieve list of backends. If you're relying on Consul healthchecks and using `consul_service_passing_only = true` if makes sense to turn off gobetween healthchecks.
+
+If sni is enabled, gobetween parses tags associated with each service and processes tag that starts with `sni=`, extracting hostname until end of tag or space character.
 
 ```toml
 [servers.example]
