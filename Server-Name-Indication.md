@@ -22,8 +22,8 @@ Gobetween can route traffic to different sets of backends, depending on provided
 
 For more details please refer to [Discovery](../Discovery). The common pattern is that each discovery method provides `sni` field of the backend, if it is available. 
 
-- [static] (../Discovery#static)
-- [plaintext] (../Discovery#plaintext)
+- [static](../Discovery#static)
+- [plaintext](../Discovery#plaintext)
 - [exec](../Discovery#exec)
 - [srv](../Discovery#src)
 - [docker](../Discovery#docker)
