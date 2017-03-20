@@ -20,7 +20,7 @@ Gobetween can route traffic to different sets of backends, depending on provided
 
 ## Discovery
 
-For more details please refer to [Discovery](/wiki/Discovery). The common pattern is that each discovery method provides `sni` field of the backend, if it is available. 
+For more details please refer to [Discovery](./wiki/Discovery). The common pattern is that each discovery method provides `sni` field of the backend, if it is available. 
 
 - [static](../Discovery#static)
 - [plaintext](../Discovery#plaintext)
