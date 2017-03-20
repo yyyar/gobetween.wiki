@@ -7,7 +7,7 @@
     - [Healthchecks](Healthchecks)
     - [Access Control](Access-Control)
     - [Tls Proxying](Tls-Proxying)
-    - [Sni](Sni)
+    - [SNI (Server Name Indication)](Server-Name-Indication)
     - [Windows specific notes](Windows-specific-notes)
 - Use Cases
     - [Simple load balancing](Static-balancing)
