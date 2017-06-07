@@ -40,7 +40,8 @@ You just need to set you server protocol to udp and configure optional udp secti
 [servers.default]
 protocol = "udp"
   [servers.default.udp] # (optional)
-  max_responses = 0     # (required) if > 0 accepts no more responses that max_responses from backend and closes session
+  max_requests  = 0     # (optional) if > 0 accepts no more requests than max_requests and closes session (since 0.5.0)
+  max_responses = 0     # (required) if > 0 accepts no more responses that max_responses from backend and closes session (will be optional since 0.5.0)
 ```
 
 UDP is sessionless protocol, working on level of individual packets, but in order to support multiple packets exchange, gobetween associates elected backend with client address. This association is dropped if `client_idle_timeout` or `backend_idle_timeout` is overdue, or if there were more than `max_responses` responses from backend.
