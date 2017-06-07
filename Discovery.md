@@ -9,6 +9,7 @@ Currently _gobetween_ supports the following discovery types used for building b
 - [plaintext](#plaintext)
 - [exec](#exec)
 - [consul](#consul)
+- [lxd](#lxd)
 
 Discovery is defined in `[servers.<name>.discovery]` section in `kind` property.
 
@@ -198,3 +199,8 @@ If sni is enabled, gobetween parses tags associated with each service and proces
   consul_tls_key_path = "/path/to/key.pem"
   consul_tls_cacert_path = "/path/to/cacert.pem"
 ```
+
+### lxd 
+_(since v0.5.0)_
+
+*Will be added soon*
