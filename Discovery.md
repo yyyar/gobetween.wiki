@@ -203,4 +203,89 @@ If sni is enabled, gobetween parses tags associated with each service and proces
 ### lxd 
 _(since v0.5.0)_
 
-*Will be added soon*
+LXD discovery provides the ability to query an LXD server for hosted containers and then forward traffic to those containers. There are two ways of using LXD discovery: running gobetween on the LXD server itself and using unix sockets or having gobetween query a remote LXD server via https.
+
+#### Local LXD Server (unix sockets)
+
+```toml
+[servers.example]
+
+# ...
+
+  [servers.example.discovery]
+  kind = "lxd"
+  lxd_server_address = "unix:///var/lib/lxd/unix.socket"
+
+  # (optional) Filter containers with specified setting key and value
+  lxd_container_label_key = "user.gobetween.label"
+  lxd_container_label_value = "web"
+
+  # Take server port from specified setting key
+  lxd_container_port_key = "user.gobetween.port"
+
+  # OR use specified port
+  lxd_container_port = 12345
+
+```
+
+Next, launch a container:
+
+```shell
+$ lxc launch <image_name> <container_name> -c user.gobetween.label=web -c user.gobetween.port=80
+```
+
+Or without port setting, if you decided to hardcode port in `lxd_container_port`
+```shell
+$ lxc launch <image_name> <container_name> -c user.gobetween.label=web
+```
+
+Or without any setting at all, in this case gobetween will take all containers and use `lxd_container_port` port.
+```shell
+$ lxc launch <image_name> <container_name>
+```
+
+gobetween will query the local LXD server for all containers with the metadata `user.gobetween.label` of `web` forward traffic to the port set in `user.gobetween.port`.
+ 
+
+#### Remote LXD Server (https)
+
+Querying a remote LXD server requires some extra configuration. First, you must make sure your LXD server is remotely accessible. See [this](https://stgraber.org/2016/04/12/lxd-2-0-remote-hosts-and-container-migration-612/) blog post for instructions on how to do that. 
+
+Second, the server that will host gobetween must authenticate with the LXD server. The same blog post provides instructions on how to do that using the `lxc` client, but gobetween can also handle this internally, which means you do not have to install any LXC/LXD packages on the gobetween host.
+
+To configure gobetween to query a remote LXD server, use the following configuration:
+
+```toml
+[servers.example]
+
+# ...
+
+  [servers.example.discovery]
+  kind = "lxd"
+  lxd_server_address = "https://lxd-01.example.com:8443"
+
+  lxd_server_remote_name = "lxd-01"
+  lxd_server_remote_password = "password"
+  lxd_generate_client_certs = true
+  lxd_accept_server_cert = true
+
+  # (optional) Filter containers with specified setting key and value
+  lxd_container_label_key = "user.gobetween.label"
+  lxd_container_label_value = "web"
+
+  # Take server port from specified setting key
+  lxd_container_port_key = "user.gobetween.port"
+
+  # OR use specified port
+  lxd_container_port = 12345
+```
+
+One important thing to keep in mind is that gobetween _must_ be able to access the containers remotely. This means that your containers must be attached to a network accessible to gobetween or you have port forwarding rules in place to forward traffic to internally hosted containers.
+
+#### Notes
+
+* Only one LXD server per server entry is possible. 
+* By default, the container's `eth0` interface is used. You can choose a different a different interface on your containers by either:
+  1. Setting `lxd_container_interface` to an interface name (such as `eth1`) which will apply to all containers on the LXD server.
+  2. Setting `lxd_container_interface_key` to a value such as `user.gobetween.iface` and then setting this metadata in each container to a value such as `eth1`.
+* You can use IPv6 by setting `lxd_container_address_type` to `IPv6`.
