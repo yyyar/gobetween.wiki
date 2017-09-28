@@ -6,6 +6,7 @@
     - [Discovery](Discovery)
     - [Healthchecks](Healthchecks)
     - [Access Control](Access-Control)
+    - [The PROXY Protocol](Proxy-Protocol)
     - [Tls Proxying](Tls-Proxying)
     - [SNI (Server Name Indication)](Server-Name-Indication)
     - [Windows specific notes](Windows-specific-notes)
