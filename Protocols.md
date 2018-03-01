@@ -50,7 +50,7 @@ protocol = "udp"
   max_responses = 0     # (required) if > 0 accepts no more responses that max_responses from backend and closes session (will be optional since 0.5.0)
 ```
 
-UDP is sessionless protocol, working on level of individual packets, but in order to support multiple packets exchange, gobetween associates elected backend with client address. This association is dropped if `client_idle_timeout` or `backend_idle_timeout` is overdue, or if there were more than `max_responses` responses from backend.
+UDP is sessionless protocol, working on level of individual packets, but in order to support multiple packets exchange, gobetween associates elected backend with client address. This association is dropped if `client_idle_timeout` or `backend_idle_timeout` is overdue, or if there were more than `max_responses` responses from backend, or more than `max_requests` from the client.
 
 Note: UDP supports only `exec` healthcheck type. 
 
