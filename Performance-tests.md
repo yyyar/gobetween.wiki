@@ -10,7 +10,7 @@ Test environment :
 
 Test tool : [WRK](https://github.com/wg/wrk)
 
-Test rperformed with command:
+Test performed with command:
 
     wrk -c10000 -d600 -t8 http://$IP:80/index.html
 
@@ -52,7 +52,7 @@ Gobetween config :
     [servers]
 
     [servers.sample3]
-    bind = «$ip:80"
+    bind = "$ip:80"
     protocol = "tcp"
     balance = "weight"
     [servers.sample3.healthcheck]
