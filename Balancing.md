@@ -16,6 +16,10 @@ If weight for all backends are the same, backend will be selected randomly.
 ##### `iphash`
 Target backend will be calculated using hash function of client ip address mod backends count. Note if backends pool changes (for example, due discovery), client may be proxied to a different backend.
 
+##### `iphash1`
+_(since 0.6.0)_
+Target backend will be calculated using hash function of client ip address in a way that if some backend goes down, only clients of that backend will be proxied to another backends. If some new backends are added, behavior is tha same as `iphash` has.
+
 ##### `leastconn`
 _gobetween_ will select backends with least connections to it.
 
