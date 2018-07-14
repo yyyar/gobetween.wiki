@@ -16,6 +16,12 @@ You can configure gobetween to listen TLS and perform TLS termination so traffic
 
 You just need to set you server protocol to tls and configure tls section:
 ```toml
+#(since 0.6.0)
+[acme]                           # (optional)
+challenge = "http"               # (optional) http | sni | dns
+http_bind = "0.0.0.0:80"         # (optional) It is possible to bind to other port, but letsencrypt will send requests to http(80) anyway
+cache_dir = "/tmp"               # (optional) directory to put acme certificates
+
 [servers.default]
 protocol = "tls"
 
@@ -28,10 +34,8 @@ protocol = "tls"
   prefer_server_ciphers = false     # (optional) if true server selects server's most preferred cipher
   session_tickets = true            # (optional) if true enables session tickets
 
-  # since (0.5.0) either following parameters should be set, or both cert_path and key_path
-  acme_enabled = false              # (*optional) if true enables acme/letsecrypt
+  # since (0.6.0) either following parameters should be set, or both cert_path and key_path
   acme_hosts = []                   # (*optional) list of acme hosts, to provide certificates for
-  acme_cache_dir = "/tmp"           # (optional) directory to put acme certificates
 
 ```
 
