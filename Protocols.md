@@ -63,6 +63,10 @@ protocol = "udp"
 
 UDP is sessionless protocol, working on level of individual packets, but in order to support multiple packets exchange, gobetween associates elected backend with client address. This association is dropped if `client_idle_timeout` or `backend_idle_timeout` is overdue, or if there were more than `max_responses` responses from backend, or more than `max_requests` from the client.
 
+**_(since 0.6.0)_**
+If neither client_idle_timeout nor backend_idle_timeout are specified, and no max_requests and max_responses as well, UDP 'sessions' will be tracked forever and gobetween memory footprint will grow. Starting from 0.6.0 gobetween forbids such configuration and requires to add timeouts or request/response limits.
+ 
 Note: UDP supports only `exec` healthcheck type. 
+
 
 
