@@ -3,6 +3,7 @@
 - [Errors](#errors)
 - [General endpoints](#general)
 - [Servers endpoints](#servers)
+- [Public endpoints](#public)
 
 ### Configuration
 You can enable/disable and configure REST API port in gobetween config file in `[api]` section:
@@ -134,7 +135,7 @@ Returns system information about gobetween process.
 ```
 
 
-### Public Endpoints
+### Public
 
 #### `GET /ping` - Ping healthcheck
 ##### Response
