@@ -133,3 +133,11 @@ Returns system information about gobetween process.
 }
 ```
 
+
+### Public Endpoints
+
+#### `GET /ping` - Ping healthcheck
+##### Response
+```js
+"OK"
+```
