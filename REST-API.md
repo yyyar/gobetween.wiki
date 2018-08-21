@@ -119,6 +119,7 @@ Returns system information about gobetween process.
             "weight": Integer,
             "stats": {
                 "live": Boolean,
+                "discovered": Boolean,
                 "total_connections": Integer,
                 "active_connections": Integer,
                 "refused_connections": Integer,
