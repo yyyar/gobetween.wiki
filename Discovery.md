@@ -3,7 +3,7 @@ Service discovery solves the problem of automatic determining locations of servi
 Currently _gobetween_ supports the following discovery types used for building backends pool for the server:
 
 - [static](#static)
-- [srv](#src)
+- [srv](#srv)
 - [docker](#docker)
 - [json](#json)
 - [plaintext](#plaintext)
@@ -51,9 +51,9 @@ This discovery method uses DNS lookup to build backends list. gobetween will que
 
   [servers.example.discovery]
   kind = "srv"
-  srv_lookup_server = "some.server:53"
-  srv_lookup_pattern = "some.service."
-  srv_dns_protocol = "udp"  # (since v0.2.0) - protocol to use for dns lookup: udp | tcp
+  srv_lookup_server = "some.server:53"  # (required)
+  srv_lookup_pattern = "some.service."  # (required)
+  srv_dns_protocol = "udp"  # (optional, since v0.2.0) - udp | tcp (default: "udp")
 ```
 
 Gobetween uses SRV record target as SNI hostname, when configured. For example:
