@@ -18,7 +18,7 @@ Target backend will be calculated using hash function of client ip address mod b
 
 ##### `iphash1`
 _(since 0.6.0)_
-Target backend will be calculated using hash function of client ip address in a way that if some backend goes down, only clients of that backend will be proxied to another backends. If some new backends are added, behavior is tha same as `iphash` has.
+Target backend will be calculated using hash function of client ip address in a way that if some backend goes down, only clients of the affected backend will be proxied to another backends. When affected backend gets restored, only its clients will be rebalanced back to it. If some new backends are added (by dynamic discovery), behavior is the same as `iphash` has. If some backends are removed from list (by dynamic discovery), only clients of removed backends get rebalanced to other backends.
 
 ##### `leastconn`
 _gobetween_ will select backends with least connections to it.
