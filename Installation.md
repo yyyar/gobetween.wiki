@@ -56,7 +56,7 @@ $ docker pull yyyar/gobetween
 Specify port mappings (80 docker host port to 80 container port ) and place `gobetween.toml` to `/path/to/gobetween.toml`
 
 ```bash
-$ docker run -p 80:80 -v /path/to/conf/gobetween.toml:/etc/gobetween/conf/:rw yyyar/gobetween
+$ docker run -p 80:80 -v /path/to/conf:/etc/gobetween/conf/:rw yyyar/gobetween
 ```
 
 ## Windows Binary
