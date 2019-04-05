@@ -51,3 +51,26 @@ healthcheck.sh
 #!/usr/bin/env bash
 echo -n 1 ;
 ```
+
+### Probe
+(since 0.7.0)
+
+Probe sends string to backend and expects specific string in response to check if
+backend is alive. Only the beginning of received buffer will be compared with expected value, so that
+backend response can contain extra data, not being checked. probe_send and probe_recv are
+configured as strings and support escape sequences: `\n` `\r` or `\xNN` for hex. 
+First `probe_recv_len` bytes of server response could be also matched using regular expression.
+
+Example of probe healthcheck:
+```toml
+[servers.default.healthcheck] 
+kind = "probe"
+interval = "2s"  
+timeout = "1s"                  # (required) max time for script to execute until mark as failed 
+                                # this value should be less then interval
+probe_protocol = "udp"          # (required) "udp" | "tcp"
+probe_strategy = "starts_with"  # (optional) "starts_with" | "regexp"
+probe_send    = 'PING\xFF\n'    # (required) string to send
+probe_recv    = 'PONG\xAA\n'    # (required) string to expect in response (response starts with or regexp)
+probe_recv_len = 0              # (optional) number of bytes to read (value > 0 is required for regexp strategy)
+```
