@@ -52,7 +52,7 @@ healthcheck.sh
 echo -n 1 ;
 ```
 
-### Probe
+### probe
 (since 0.7.0)
 
 Probe sends string to backend and expects specific string in response to check if
