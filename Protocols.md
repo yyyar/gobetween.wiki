@@ -69,7 +69,7 @@ If neither client_idle_timeout nor backend_idle_timeout are specified, and no ma
 **_(since 0.6.0)_**
 If `max_requests` set to 1, gobetween uses special "fire and forget" mode, when it does not create association (session), selects backend each time packet is received from any client, transmits that one packet to backend and doesn't wait for responses.
  
-Note: UDP supports only `exec` healthcheck type. 
+Note: UDP supports only `exec` healthcheck type (before 0.7.0). Since 0.7.0 UDP supports `exec` and `probe` healthcheck types 
 
 
 
