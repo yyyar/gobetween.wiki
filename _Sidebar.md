@@ -18,3 +18,4 @@
     - [Service balancing with Consul discovery and Docker Registrator](Service-balancing-with-Consul-discovery-and-Docker-Registrator)
 - [REST API](REST-API)
 - [Performance tests](Performance-tests)
+- [Profiling](Profiling)
