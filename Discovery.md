@@ -289,3 +289,6 @@ One important thing to keep in mind is that gobetween _must_ be able to access t
   1. Setting `lxd_container_interface` to an interface name (such as `eth1`) which will apply to all containers on the LXD server.
   2. Setting `lxd_container_interface_key` to a value such as `user.gobetween.iface` and then setting this metadata in each container to a value such as `eth1`.
 * You can use IPv6 by setting `lxd_container_address_type` to `IPv6`.
+* If you are communicating with local lxd server via socket and you installed LXD via snap, you have to do one of two things:
+  1. Make sure you run the `lxd.migrate` script or
+  2. Update the socket path in the gobetween config `lxd_server_address` field.
