@@ -5,6 +5,12 @@
 
 ## Linux Binary
 
+### Create directory
+```bash
+mkdir gobetween
+cd gobetween
+```
+
 ### Download latest version
 #### for x86
 ```bash
@@ -18,7 +24,6 @@ curl -s https://api.github.com/repos/yyyar/gobetween/releases | grep browser_dow
 ### Unzip
 ```bash
 tar -zxvf *.tar.gz
-cd gobetween*
 ```
 
 ### Configure
