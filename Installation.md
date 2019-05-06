@@ -1,7 +1,34 @@
+- [Snap Package](#snap)
 - [Linux Binary](#linux-binary)
 - [Linux From Sources](#linux-from-sources)
 - [Docker](#docker)
 - [Windows Binary](#windows-binary)
+
+## Snap
+[![Get it from the Snap Store](https://snapcraft.io/static/images/badges/en/snap-store-white.svg)](https://snapcraft.io/gobetween)
+
+https://snapcraft.io/gobetween
+
+Note: make sure you're on Ubuntu and/or have snap installed: https://docs.snapcraft.io/installing-snapd
+
+### Latest development version (edge)
+```bash
+sudo snap install gobetween --edge
+```
+
+### Additional info
+If installed via snap, gobetween starts as a service.
+
+Config file for snap installation is located here: `/var/snap/gobetween/common/gobetween.toml`
+
+Startup script is located here: `/var/snap/gobetween/current/gobetween.sh`
+
+**Useful commands**
+- Check gobetween service: `snap services gobetween`
+- Show service logs: `snap logs gobetween`
+- Start service `snap start gobetween`
+- Stop service `snap stop gobetween`
+- Uninstall `snap remove gobetween`
 
 ## Linux Binary
 
