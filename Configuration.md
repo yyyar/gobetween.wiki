@@ -20,6 +20,25 @@ You can specify format with --format (-f) option, for exaple:
 
 `$ gobetween from-url http://some.url/gobetween.json -f json`
 
+## Using ENV vars substitution in config file
+_(since v0.8.0)_
+
+You can enable replacing env vars placeholders `${...}` in config file to env variables values pasing `'-e'` or `'--use-config-env-vars'` flags to gobetween. 
+For example, having in config:
+
+```
+...
+   srv_lookup_server = "${SRV_LOOKUP_SERVER}"
+...
+```
+
+And run command:
+
+`SRV_LOOKUP_SERVER=1.1.1.1 ./gobetween --use-config-env-vars --config blah.toml`
+
+`${SRV_LOOKUP_SERVER}` would be substituted with `1.1.1.1`
+
+
 ## Passing arguments in ENV variable
 It's possible to pass command-line args via GOBETWEEN environment variable (containing json array of arguments) instead as typical args. It may be useful for containerization when you store application parameters in env and don't want to change command line.
 
