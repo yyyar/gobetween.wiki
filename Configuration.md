@@ -1,3 +1,8 @@
+- [Configuration location](#configuration-location)
+- [Configuration format](#configuration-format)
+- [Using ENV vars substitution in config file](#using-env-vars-substitution-in-config-file)
+- [Passing arguments in ENV variable](#passing-arguments-in-env-variable)
+
 ## Configuration location
 _(since v0.3.0)_
 
@@ -12,6 +17,7 @@ There are several options where gobetween could pull it's configuration on start
 ### consul kv
 `$ gobetween from-consul localhost:8500 --key=gobetween --scheme=http -f json`
 
+
 ## Configuration format
 gobetween could be configured with TOML or JSON (these formats map 1-to-1 to each other).
 You can specify format with --format (-f) option, for exaple:
@@ -19,6 +25,7 @@ You can specify format with --format (-f) option, for exaple:
 `$ gobetween from-url http://some.url/gobetween.toml -f toml`
 
 `$ gobetween from-url http://some.url/gobetween.json -f json`
+
 
 ## Using ENV vars substitution in config file
 _(since v0.8.0)_
