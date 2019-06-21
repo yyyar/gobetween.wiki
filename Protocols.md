@@ -59,6 +59,8 @@ protocol = "udp"
   [servers.default.udp] # (optional)
   max_requests  = 0     # (optional) if > 0 accepts no more requests than max_requests and closes session (since 0.5.0)
   max_responses = 0     # (required) if > 0 accepts no more responses that max_responses from backend and closes session (will be optional since 0.5.0)
+  transparent = false   # (optional) [NOTE: does not work for Windows] if true - work in transparent mode, when forwarded udp packets have client source address (requires additional host configuration) (since 0.8.0)
+
 ```
 
 UDP is sessionless protocol, working on level of individual packets, but in order to support multiple packets exchange, gobetween associates elected backend with client address. This association ("session") is dropped if `client_idle_timeout` or `backend_idle_timeout` is overdue, or if there were more than `max_responses` responses from backend, or more than `max_requests` from the client. 
