@@ -193,6 +193,11 @@ If sni is enabled, gobetween parses tags associated with each service and proces
   consul_service_name = "myservice"    # (required) Service name
   consul_service_tag = ""              # (optional) Service tag
   consul_service_passing_only = true   # (optional) Get only services with passing healthchecks
+  consul_service_datacenter = ""       # (optional) Datacenter to use
+
+  consul_auth_username = ""   # (optional) HTTP Basic Auth username
+  consul_auth_password = ""   # (optional) HTTP Basic Auth password
+  consul_acl_token     = ""   # (optional) ACL token used in requests to Consul (since 0.8.0)
 
   consul_tls_enabled = false                    # (optional) enable client tls auth
   consul_tls_cert_path = "/path/to/cert.pem"
