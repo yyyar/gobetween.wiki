@@ -1,12 +1,20 @@
 Balancing strategy is a way _gobetween_ select backends (from discovery backends pool)  for new client connection. It's defined in `balance` property within `[servers.<name>]`, and is `weight` by default.
 
 ##### `weight`
-Select backend from discovery pool with probability based on backends weights.
+Select backend from discovery pool with probability based on backends weights and optionally specified priority.
+
+_priority_ The priority of the target host. Gobetween will attempt to contact the target host with the lowest-numbered priority it can
+reach. Target hosts with the same priority will be tried in an order defined by the weight field.
+
+_weight_ The weight field specifies a relative weight for entries with the same priority. Larger weights will be given a proportionately higher probability of being selected. Use Weight 0 when there isn't any server selection to do. Backends with weight 0 are not elected if there backends with higher weight. 
+
+Backends with negative weight or priority are ignored.
+
 For example, for backends pool:
 ```json
 [
-    "host1 weight=1"
-    "host2 weight=2"
+    "host1 weight=1 priority=1"
+    "host2 weight=2 priority=1"
 ]
 ```
 host1 will be selected with probability 75%, and host2 will be selected in 25% cases.
