@@ -61,6 +61,8 @@ backend response can contain extra data, not being checked. probe_send and probe
 configured as strings and support escape sequences: `\n` `\r` or `\xNN` for hex. 
 First `probe_recv_len` bytes of server response could be also matched using regular expression.
 
+Probe healthcheck supports tcp, udp and tls (since 0.8.0) protocols. When using tls, backend should provide valid server certificate. Healtcheck protocol may differ from the configured server protocol. 
+
 Example of probe healthcheck:
 ```toml
 [servers.default.healthcheck] 
@@ -68,7 +70,7 @@ kind = "probe"
 interval = "2s"  
 timeout = "1s"                  # (required) max time for script to execute until mark as failed 
                                 # this value should be less then interval
-probe_protocol = "udp"          # (required) "udp" | "tcp"
+probe_protocol = "udp"          # (required) "udp" | "tcp" | "tls"
 probe_strategy = "starts_with"  # (optional) "starts_with" | "regexp"
 probe_send    = 'PING\xFF\n'    # (required) string to send
 probe_recv    = 'PONG\xAA\n'    # (required) string to expect in response (response starts with or regexp)
