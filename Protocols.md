@@ -73,5 +73,6 @@ If `max_requests` set to 1, gobetween uses special "fire and forget" mode, when 
  
 Note: UDP supports only `exec` healthcheck type (before 0.7.0). Since 0.7.0 UDP supports `exec` and `probe` healthcheck types 
 
-
+**_(since 0.8.0)_**
+Gobetween supports transparent mode (with `transparent = true`). In this mode go-between forwards packets without changing source address, so that responses are sent directly from the backend to the packets origin and backends see original IP. This setup may not work if there's no route available from the backend server to original client.
 
