@@ -1,7 +1,7 @@
 - [Introduction](Introduction)
 - [Installation](Installation)
 - [Configuration](Configuration)
-    - [General Information](General-Informatiom)
+    - [Environment variables substitution](env-vars-substitution)
     - [Protocols](Protocols)
     - [Balancing](Balancing)
     - [Discovery](Discovery)
