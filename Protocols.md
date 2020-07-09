@@ -69,7 +69,7 @@ UDP is sessionless protocol, working on level of individual packets, but in orde
 If neither client_idle_timeout nor backend_idle_timeout are specified, and no max_requests and max_responses as well, UDP 'sessions' will be tracked forever and gobetween memory footprint will grow. Starting from version 0.6.0 gobetween forbids such configuration and requires to add timeouts or request/response limits.
 
 **_(since 0.6.0)_**
-*Fire and forget mode* If `max_requests` set to 1, gobetween uses special "fire and forget" mode, when it does not create association (session), selects backend each time packet is received from any client, transmits that one packet to backend and doesn't wait for responses. Please note that since 0.8.0 gobetween caches connections to backends in this mode, this may increase memory consumption. 
+_Fire and forget mode_ If `max_requests` set to 1, gobetween uses special "fire and forget" mode, when it does not create association (session), selects backend each time packet is received from any client, transmits that one packet to backend and doesn't wait for responses. Please note that since 0.8.0 gobetween caches connections to backends in this mode, this may increase memory consumption. 
  
 Note: UDP supports only `exec` healthcheck type (before 0.7.0). Since 0.7.0 UDP supports `exec` and `probe` healthcheck types 
 
