@@ -17,6 +17,7 @@
     - [Docker / Swarm Balancing](Docker---Swarm-Balancing)
     - [ElasticSearch cluster with Exec discovery](ElasticSearch-cluster-with-Exec-discovery)
     - [Service balancing with Consul discovery and Docker Registrator](Service-balancing-with-Consul-discovery-and-Docker-Registrator)
+    - [Transparent UDP proxy](Transparent-UDP-proxy)
 - [REST API](REST-API)
 - [Performance tests](Performance-tests)
 - [Profiling](Profiling)
