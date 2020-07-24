@@ -36,3 +36,5 @@ $ tc filter add dev eth0 parent 10: protocol ip prio 10 u32 match ip src <ip of 
 ...
 ```
 
+Please read [tc-nat](https://man7.org/linux/man-pages/man8/tc-nat.8.html) and [tc](https://man7.org/linux/man-pages/man8/tc.8.html) man pages.
+
