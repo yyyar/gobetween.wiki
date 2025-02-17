@@ -2,4 +2,4 @@
 
 ## Architecture
 
-<img src="http://i.piccy.info/i9/8b92154435be32f21eaa3ff7b3dc6d1c/1466244332/74457/1043487/gog.png" alt="gobetween" />
+<img src="https://github.com/yyyar/gobetween/raw/master/architecture.png?raw=true" alt="gobetween" />
