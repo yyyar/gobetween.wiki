@@ -37,3 +37,15 @@ It's most simple balancing strategy, and each new connection will be proxies to 
 ##### `leastbandwidth` 
 _(since 0.3.0)_
 Backends with least sum of rx/tx per second traffic will be selected for next request. Note that rx/tx per second values are calculated with 2 seconds interval so changes in bandwidth won't be instantly applied.
+
+### Limiting number of active connections to a backend _(since 0.8.2)_
+It's possible to limit connections to a backend using "max_connections" property of a backend.
+After reaching this number of active connections, the backend won't be used in the balancing until active connections drop below "max_connections" value. Default is 0 and means no max connections limit
+
+For example:
+```json
+[
+    "host1 weight=1 priority=1 max_connections=10"
+    "host2 weight=2 priority=1"
+]
+```
